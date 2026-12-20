@@ -67,11 +67,12 @@ function review(op,id){
  }
  const challenge=actionText[op].toUpperCase()+' '+batch.length
  operation={batch,challenge}
+ if(op==='pause'||op==='resume'){applyBatch(true);return}
  const why={resume:'Visitors will regain access. IIS automatic startup will be enabled.',pause:'IIS will stop serving these sites and automatic startup will be disabled.',delete:'Save ZIP backups and move paused websites to Trash. Files, IIS bindings and DuckDNS records stay in place.',restore:'Move sites out of Trash. They remain paused until you select Start.'}[op]
  controlDialog(actionText[op]+' '+batch.length+' website'+(batch.length===1?'':'s')+'?', '<p>'+why+'</p><ul>'+summary+'</ul><label>Type <b>'+challenge+'</b> to confirm<input id="opConfirm" autocomplete="off"></label><div class="opFooter">'+dismiss+'<button class="btn primary" data-control="apply">'+actionText[op]+' '+batch.length+'</button></div>')
 }
-async function applyBatch(){
- if(!operation||$('#opConfirm').value.trim()!==operation.challenge){elText('#opError','Enter the confirmation exactly as shown.');return}
+async function applyBatch(quick){
+ if(!operation||!quick&&$('#opConfirm').value.trim()!==operation.challenge){elText('#opError','Enter the confirmation exactly as shown.');return}
  const {batch}=operation
  operation=null
  const results=[]
