@@ -21,6 +21,7 @@ async function api(payload){
 function render(){
  const items=[...data.items,...(data.monitored||[])]
  const groups={Sites:items.filter(s=>s.state!=='deleted'),Paused:items.filter(s=>s.state==='paused'),Trash:items.filter(s=>s.state==='deleted')}
+ if(data.iis)delete groups.Trash
  if(!data.iis){
   groups.Monitored=data.monitored||[]
   groups.Local=data.items.filter(s=>s.state!=='deleted')
@@ -36,7 +37,7 @@ function render(){
   const i=data.items.indexOf(s)
   const address=data.iis?(s.domain.endsWith('.localhost')?'http://':'https://')+s.domain:s.domain
   const target=s.state==='running'?'<a href="'+esc(address)+'" target="_blank" rel="noopener noreferrer" class="url">'+esc(s.domain)+' ↗</a>':esc(s.domain)
-  const actions={running:button('pause',i)+(data.iis?'':button('delete',i)),paused:button('resume',i)+button('delete',i),deleted:button('restore',i),unmatched:'<small>Check IIS bindings and folder</small>'}
+  const actions=data.iis?{running:button('pause',i),paused:button('resume',i),deleted:'<small>In Trash</small>',unmatched:'<small>Check IIS bindings and folder</small>'}:{running:button('pause',i)+button('delete',i),paused:button('resume',i)+button('delete',i),deleted:button('restore',i),unmatched:'<small>Check IIS bindings and folder</small>'}
   return '<div class="listing"><div><strong>'+esc(s.name)+'</strong>'+target+(s.backup?'<small>Backup saved · '+esc(s.backup)+'</small>':'')+'</div><span class="status '+(s.state==='running'?'online':s.state)+'">'+({running:'Running',paused:'Paused',deleted:'In Trash',unmatched:'Unverified'})[s.state]+'</span><div class="stack">'+ (data.readOnly?(s.state==='unmatched'?'Unverified binding':'Read only'):actions[s.state])+'</div></div>'
  }).join('')||'<div class="empty">'+(empty?'<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h2M12 11v7M8.5 14.5h7"/></svg><h3>Create your first local website</h3><p>Choose a theme, add a headline and open the page in a new tab. Try pausing and restoring it here.</p><button class="btn primary" data-new>＋ Create website</button>':tab==='Trash'?'Trash is empty.':tab==='Local'&&!data.items.length?'No local websites yet. Your monitored shops are under Sites.':'No matching websites.')+'</div>'
  $('#log').innerHTML=data.events.slice(0,12).map(e=>'<div class="log"><span>'+result[e.action]+' · <strong>'+esc(e.name)+'</strong></span><time>'+new Date(e.time).toLocaleString()+'</time></div>').join('')||'<p>Website changes will appear here.</p>'
@@ -47,9 +48,9 @@ async function refresh(){
   data=await api()
   if(key)sessionStorage.setItem('session',key)
   $('#session').value=''
-  $('#signin').hidden=true;$('#content').hidden=false;$('#add').disabled=!!data.readOnly;$('#back').hidden=data.iis
+  $('#signin').hidden=true;$('#content').hidden=false;$('#add').disabled=!!data.readOnly;$('#add').hidden=!!data.iis;$('#back').hidden=data.iis
   el('#scope',data.readOnly?'IIS review':data.iis?'Live IIS':'Workspace')
-  el('#info',data.readOnly?'Read-only IIS preview. All changes are disabled.':data.iis?'Pausing stops visitor access. New sites start on a private VPS address.':'Monitor '+data.monitored.length+' shops here. Use the dashboard for live IIS and bulk actions.')
+  el('#info',data.readOnly?'Read-only IIS preview. All changes are disabled.':data.iis?'Click Pause to take a website offline, Start to bring it back.':'Monitor '+data.monitored.length+' shops here. Use the dashboard for live IIS and bulk actions.')
   el('#add',data.iis?'＋ Create staging site':'＋ Create local website')
   $('#bulk').innerHTML=data.iis?'':'<a class="url" href="http://127.0.0.1:8740/#sites">Select multiple shops in the dashboard →</a>'
   render()
@@ -88,6 +89,15 @@ $('#go').onclick=async()=>{
  }catch(e){el('#error',e.message)}
  finally{pending=false;$('#go').disabled=false;$('#cancel').disabled=false}
 }
+async function quick(b,op,s){
+ pending=true;b.disabled=true;b.textContent=op==='pause'?'Pausing…':'Starting…'
+ let err=''
+ try{await api({action:op,id:s.id,version:s.version})}catch(e){err=e.message}
+ pending=false
+ await refresh()
+ if(err){$('#warning').hidden=false;el('#warning',s.name+': '+err)}
+ else{el('#toast',result[op]+' · '+s.name);$('#toast').hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>$('#toast').hidden=true,3200)}
+}
 modal.oncancel=e=>{if(pending)e.preventDefault()}
 $('#cancel').onclick=()=>modal.close()
 $('#unlock').onclick=()=>{key=value('session');refresh()}
@@ -97,6 +107,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b||pending||!data)return
  if(b.id==='add'||b.hasAttribute('data-new'))dialog('create')
+ if(b.dataset.op&&data.iis&&(b.dataset.op==='pause'||b.dataset.op==='resume'))return quick(b,b.dataset.op,data.items[Number(b.dataset.i)])
  if(b.dataset.op)dialog(b.dataset.op,data.items[Number(b.dataset.i)])
  if(b.dataset.tab){tab=b.dataset.tab;$('#query').value='';render()}
 })

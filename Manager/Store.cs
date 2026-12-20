@@ -63,7 +63,7 @@ class Store {
             }
         }else{
             if(!items.TryGetValue(r.Id,out var item) || item.Version!=r.Version)throw new Blocked("This record changed. Refresh and review it again.");
-            if(r.Confirm!=item.Id)throw new Blocked("Enter the exact site ID.");
+            if(r.Action is not ("pause" or "resume") && r.Confirm!=item.Id)throw new Blocked("Enter the exact site ID.");
             var target=(item.State,r.Action) switch{
                 ("running","pause")=>"paused",("paused","resume")=>"running",
                 ("running" or "paused","delete")=>"deleted",("deleted","restore")=>"paused",

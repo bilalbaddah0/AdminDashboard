@@ -15,10 +15,14 @@ class Tests{
             Assert(store.Preview(create.Id).Item2.Contains("&lt;test&gt;"));
             Entry Read()=>System.Text.Json.JsonSerializer.Deserialize<State>(File.ReadAllText(Path.Combine(tmp.FullName,"state.json")))!.Items[create.Id];
             var pause=new Request("pause",create.Id,create.Id,Version:Read().Version);
-            Reject(pause with {Confirm="another"});
+            Reject(pause with {Action="delete",Confirm="another"});
+            Reject(pause with {Version="stale"});
             store.Apply(pause);
             Assert(store.Preview(create.Id).Item1==503);
             store.Apply(pause with {Action="resume",Version=Read().Version});
+            store.Apply(pause with {Confirm=null,Version=Read().Version});
+            Assert(store.Preview(create.Id).Item1==503);
+            store.Apply(pause with {Action="resume",Confirm=null,Version=Read().Version});
             Reject(pause);
             Assert(store.Preview(create.Id).Item1==200);
             store.Apply(pause with {Action="delete",Version=Read().Version});
