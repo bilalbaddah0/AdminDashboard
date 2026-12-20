@@ -1,0 +1,30 @@
+# Private data: accounts, sessions, licenses, local drafts, transfers, backups
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+local-data/
+iis-data/
+webbloom-records.json
+session.txt
+.env
+.env.*
+IIS.mode
+VPS.mode
+
+# Build output (rebuild with: dotnet publish Manager/WebBloom.csproj -c Release -o Control)
+bin/
+obj/
+/Control/
+/Control-new/
+/NuGetScratch/
+
+# Python
+__pycache__/
+*.pyc
+
+# Third-party runtime used by package_vps.py (download from python.org)
+python-*-embed-amd64.zip
+
+# Temporary folders with random names
+/????????.???/

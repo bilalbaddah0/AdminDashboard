@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Bloom · Overview</title><link rel="icon" href="/brand.svg"><link href="/style.css" rel="stylesheet"><link href="/admin.css" rel="stylesheet"><script src="/admin.js" defer></script><link rel="stylesheet" href="/controls.css"><script src="/controls.js" defer></script><script src="/app.js" defer></script></head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<aside id="side">
+<div class="brand"><img src="/brand.svg" width="34" height="34" alt="">Web Bloom<button data-act="menu" class="mobile icon" aria-label="Close menu" data-icon="x"></button></div>
+<nav id="nav" aria-label="Workspace"></nav>
+<div class="bottom">
+<div id="modeinfo"><div class="stack"><i data-icon="laptop"></i><strong>Local workspace</strong></div><p>Manage local sites here. Live controls run on the VPS.</p></div>
+<div class="user"><span class="avatar">WB</span><div><strong>Web Bloom</strong><small>Administrator</small></div><button class="icon" data-act="settings" aria-label="Settings" data-icon="settings"></button></div>
+</div>
+</aside>
+<div id="shade" data-act="menu"></div>
+<div class="workspace">
+<header><div class="stack"><button title="Toggle navigation" aria-label="Toggle navigation" class="icon" data-icon="panel" data-act="menu"></button><i class="divider"></i><span class="crumb">Workspace</span><i class="crumb" data-icon="right"></i><a href="#overview" class="compactbrand"><img src="/brand.svg" width="25" height="25" alt="">Web Bloom</a><strong id="where">Overview</strong></div>
+<div class="stack"><span id="connection"><b class="dot"></b>Local server</span><i class="divider"></i><button class="icon" data-act="theme" id="theme" aria-label="Change theme" title="Change theme" data-icon="moon"></button><button data-act="activity" class="icon" title="Recent activity" aria-label="Recent activity" data-icon="bell"></button></div></header>
+<main id="main" tabindex="-1">
+<section class="intro"><div><h1 id="title">Website overview</h1><p id="subtitle">Connecting to your local monitor…</p></div><div class="stack" id="actions"></div></section>
+<section id="metrics" aria-label="Status summary"></section>
+<div id="segments" hidden></div><div class="box" id="box">
+<div id="tabletools"><div class="stack heading"><h2 id="listTitle">Websites</h2><span id="count"></span></div>
+<div class="tools"><label class="search"><i data-icon="search"></i><input type="search" placeholder="Search websites…" id="search" aria-label="Search websites" autocomplete="off"><kbd>/</kbd></label><button class="btn" data-act="filters" aria-expanded="false" id="filterbtn"><i data-icon="filter"></i>Filters<span id="fcount"></span></button></div>
+</div>
+<section id="filters" hidden><label>Status <select id="status"><option value="">All statuses</option><option value="online">Online</option><option value="attention">Needs attention</option><option value="pending">Unchecked</option></select></label><label>Platform <select id="platform"><option value="">All platforms</option><option value="iis">ASP.NET Core</option><option value="static">Static HTML</option></select></label><label>Contact <select id="contact"><option value="">All contact details</option><option value="direct">Verified contact</option><option value="missing">Missing direct contact</option><option value="noig">Missing Instagram</option></select></label><button class="link" data-act="clear">Clear all</button></section>
+<div id="selection" hidden></div><div id="rows"></div>
+</div>
+<div id="other" hidden></div>
+</main>
+</div>
+<dialog id="drawer" aria-label="Website details"></dialog>
+<dialog id="confirm" aria-label="Confirm local simulation"></dialog>
+<dialog id="operation" aria-labelledby="operationTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

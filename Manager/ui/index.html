@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Website manager · Web Bloom</title><link rel="icon" href="/brand.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/manage.css"><script src="/manage.js" defer></script></head>
+<body><header><div class="stack"><img src="/brand.svg" width="32" height="32" alt=""><strong>Web Bloom</strong><i class="divider"></i><span id="where">Website manager</span></div><a id="back" hidden href="http://127.0.0.1:8740/" class="btn">Dashboard</a><span id="scope" class="status planned">Connecting</span></header>
+<main><section class="intro"><div><h1>Website manager</h1><p id="info">Connecting to the management service…</p></div><div class="stack"><button id="refresh" class="btn">Refresh</button><button id="add" disabled class="btn primary">＋ Create website</button></div></section>
+<div id="warning" role="alert" hidden></div>
+<section id="signin" class="panel" hidden><h2>Connect to IIS</h2><p>Enter the session code displayed in the server console.</p><label>Session code<input id="session" type="password" autocomplete="off"></label><button class="btn primary" id="unlock">Connect</button></section>
+<div id="content" hidden><section class="box"><div class="toolbar"><div id="tabs" class="stack"></div><input type="search" placeholder="Search websites…" aria-label="Search websites" id="query"></div><div id="bulk"></div><div id="list"></div></section>
+<section class="panel history"><h2>Recent activity</h2><div id="log"></div></section></div></main>
+<dialog id="task" aria-labelledby="heading"><h2 id="heading"></h2><p id="hint"></p><div id="fields"></div><p role="alert" id="error"></p><div class="stack"><button id="cancel" class="btn">Cancel</button><button class="btn primary" id="go">Continue</button></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>
