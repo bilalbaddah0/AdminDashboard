@@ -8,7 +8,7 @@ output = root/'WebBloom-Dashboard-VPS.zip'
 folder = 'WebBloom-Dashboard'
 assert hashlib.sha256(runtime.read_bytes()).hexdigest()==digest
 sites=json.loads((root/'sites.json').read_text(encoding='utf-8-sig'))
-assert len({s['id'] for s in sites})==39
+assert len({s['id'] for s in sites})==len(sites)
 assert json.loads((root/'Control/inventory.json').read_text(encoding='utf-8-sig'))==sites
 files=['launch.py','server.py','monitor.py','access.py','portfolio.py','iis_bridge.py','sites.json']
 files+=['public/'+p for p in 'index.html app.js style.css controls.css controls.js login.html login.js admin.css admin.js brand.svg sans.woff2 dmsans-OFL.txt'.split()]
@@ -87,7 +87,7 @@ def test():
         subprocess.run([str(py),'-B','-X','utf8','-c','import launch;print(launch.URL);import server;assert server.ROOT.joinpath("VPS.mode").is_file()'],cwd=work,check=True)
         subprocess.run([str(py),'-B','-X','utf8',str(root/'test_dashboard.py')],cwd=work,check=True)
         subprocess.run(['dotnet','Control/WebBloom.dll','--test'],cwd=work,check=True)
-        print('Verified archive, bundled runtime, 39 sites and static assets.')
+        print('Verified archive, bundled runtime, %d sites and static assets.'%len(sites))
 if __name__=='__main__':
     build()
     test()

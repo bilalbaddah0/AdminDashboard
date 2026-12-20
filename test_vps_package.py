@@ -43,11 +43,11 @@ def exercise():
         try:
             assert request('session')['setup']
             request('setup',dict(name='test-operator',password=secrets.token_hex(16)))
-            assert len(request('sites')['items'])==39
+            assert len(request('sites')['items'])==len(server.SITES)
             request('connect',{'code':'Z'*64},409)
             request('connect',{'code':('F' if token[0]!='F' else 'E')+token[1:]},409)
             clients=request('connect',{'code':token})
-            assert clients['mode']=='live' and len(clients['entries'])==39
+            assert clients['mode']=='live' and len(clients['entries'])==len(server.SITES)
             for action in ('pause','delete','restore','resume'):
                 for k in ('artisaura','mellas'):
                     clients=request('controls',dict(id=k,confirm=k,version=clients['entries'][k]['version'],action=action))
@@ -56,7 +56,7 @@ def exercise():
             request('logout',{'end':True})
             request('controls',expected=403)
             assert not server.active
-            print('Passed bundled dashboard over HTTP, mock IIS, wrong key rejection, 39 matches, two-site lifecycle, logout')
+            print('Passed bundled dashboard over HTTP, mock IIS, wrong key rejection, all matches, two-site lifecycle, logout')
         finally:
             web.shutdown()
             mock.shutdown()

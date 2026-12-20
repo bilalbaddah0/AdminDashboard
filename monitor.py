@@ -3,9 +3,9 @@ import http.client, ssl, socket, time, re, html, ipaddress, unicodedata, json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 SITES={x['id']:x for x in json.loads((ROOT/'sites.json').read_text(encoding='utf-8-sig'))}
-assert len(SITES)==39 and len({s['domain'] for s in SITES.values()})==39
+assert SITES and len({s['domain'] for s in SITES.values()})==len(SITES)
 for key,s in SITES.items():
-    if not re.fullmatch(r'[a-z0-9-]+',key) or s['domain']!={'kanafar':'kanafarr','mellas':'mellass'}.get(key,key)+'.duckdns.org':
+    if not re.fullmatch(r'[a-z0-9-]+',key) or not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.duckdns\.org',s['domain']):
         raise ValueError('Invalid site inventory')
 TLS=ssl.create_default_context()
 class PublicConnection(http.client.HTTPSConnection):

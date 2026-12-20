@@ -28,3 +28,6 @@ python-*-embed-amd64.zip
 
 # Temporary folders with random names
 /????????.???/
+
+# Backups made by sync_sites.py
+*.bak

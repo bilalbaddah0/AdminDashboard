@@ -1,5 +1,44 @@
 [
   {
+    "id": "amar-jewelry",
+    "name": "Amar Jewelry",
+    "domain": "amar-jewelry.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 8,
+    "iis": "ArtisanAmarJewelry",
+    "image": "/img/amar-jewelry.jpg",
+    "ig": "https://www.facebook.com/AmarJewellery/",
+    "direct": "https://wa.me/9613870978",
+    "ref": "main"
+  },
+  {
+    "id": "amber-lebanon",
+    "name": "Amber Lebanon",
+    "domain": "amber-lebanon.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 6,
+    "iis": "ArtisanAmberLebanon",
+    "image": "/img/amber-lebanon.jpg",
+    "ig": "https://www.facebook.com/552807241243580/",
+    "direct": "https://wa.me/96181036192",
+    "ref": "main"
+  },
+  {
+    "id": "anytime-lb",
+    "name": "Anytime",
+    "domain": "anytime-lb.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 10,
+    "iis": "ArtisanAnytimeLb",
+    "image": "/img/anytime-lb.jpg",
+    "ig": "https://www.instagram.com/anytime_lb/",
+    "direct": "Unavailable",
+    "ref": "main"
+  },
+  {
     "id": "artisaura",
     "name": "Artisaura",
     "domain": "artisaura.duckdns.org",
@@ -26,6 +65,19 @@
     "ref": "f31429b77b52cfd9bd442922a348412a3dcda1ec"
   },
   {
+    "id": "be-classy-butik",
+    "name": "Be Classy Butik",
+    "domain": "be-classy-butik.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 9,
+    "iis": "ArtisanBeClassyButik",
+    "image": "/img/be-classy-butik.jpg",
+    "ig": "https://www.facebook.com/102264768965442/",
+    "direct": "Unavailable",
+    "ref": "main"
+  },
+  {
     "id": "beit-el-hrajle",
     "name": "Beit El Hrajle",
     "domain": "beit-el-hrajle.duckdns.org",
@@ -37,6 +89,19 @@
     "ig": "https://www.instagram.com/hrajledairy/",
     "direct": "tel:+9613831358 tel:+9613661056",
     "ref": "e676bf331bbe9cf2901513756d9ea972d99ca236"
+  },
+  {
+    "id": "beyond-womens-fashion",
+    "name": "Beyond Women's Fashion",
+    "domain": "beyond-womens-fashion.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 4,
+    "iis": "ArtisanBeyondWomensFashion",
+    "image": "/img/beyond-womens-fashion.jpg",
+    "ig": "https://www.facebook.com/plusqueparfaitlb/",
+    "direct": "https://wa.me/96179039043",
+    "ref": "main"
   },
   {
     "id": "c-bio-jaoude",
@@ -117,6 +182,19 @@
     "ref": "e556c4c8ba579cf9800850fa049d46a63f9c30d2"
   },
   {
+    "id": "indivi-boutique",
+    "name": "INDIVI Boutique",
+    "domain": "indivi-boutique.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 10,
+    "iis": "ArtisanIndiviBoutique",
+    "image": "/img/indivi-boutique.jpg",
+    "ig": "https://www.instagram.com/indivi_boutique/",
+    "direct": "https://wa.me/9613896661",
+    "ref": "main"
+  },
+  {
     "id": "jarful-of-taste",
     "name": "Jarful of Taste",
     "domain": "jarful-of-taste.duckdns.org",
@@ -128,6 +206,19 @@
     "ig": "https://www.instagram.com/jarful.oftaste/",
     "direct": "https://wa.me/96170914807",
     "ref": "a5f5113dc08ebe6ddfe3c782aa122aab932981f6"
+  },
+  {
+    "id": "joewey",
+    "name": "Joewey",
+    "domain": "joewey.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 6,
+    "iis": "ArtisanJoewey",
+    "image": "/img/joewey.jpg",
+    "ig": "https://www.facebook.com/Joeweyzalkabranch/",
+    "direct": "Unavailable",
+    "ref": "main"
   },
   {
     "id": "kana-simply-handmade",
@@ -180,6 +271,19 @@
     "ig": "https://www.instagram.com/kicksports.lb/",
     "direct": "tel:+96178754534",
     "ref": "32284f5a03fc5fd1427b7b9dd10c06840dc83de6"
+  },
+  {
+    "id": "lavira-accessories",
+    "name": "Lavira Accessories",
+    "domain": "lavira-accessories.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 6,
+    "iis": "ArtisanLaviraAccessories",
+    "image": "/img/lavira-accessories.jpg",
+    "ig": "https://www.facebook.com/1023491427508401/",
+    "direct": "Unavailable",
+    "ref": "main"
   },
   {
     "id": "lebanese-blackberries",
@@ -468,6 +572,19 @@
     "ref": "27551c4709919a3932008b8760457643c976463b"
   },
   {
+    "id": "trendyy-boutique",
+    "name": "Trendy Boutique",
+    "domain": "trendyy-boutique.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 6,
+    "iis": "ArtisanTrendyyBoutique",
+    "image": "/img/trendyy-boutique.jpg",
+    "ig": "https://www.facebook.com/110181572084665/",
+    "direct": "https://wa.me/96181470369",
+    "ref": "main"
+  },
+  {
     "id": "up-a-notch",
     "name": "Up A Notch",
     "domain": "up-a-notch.duckdns.org",
@@ -505,5 +622,31 @@
     "ig": "",
     "direct": "Unavailable",
     "ref": "f018d8ee2b5a6e8f3d4c9bf15ce0efbc1e590e7d"
+  },
+  {
+    "id": "zeinab-boutique",
+    "name": "Zeinab Boutique",
+    "domain": "zeinab-boutique.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 5,
+    "iis": "ArtisanZeinabBoutique",
+    "image": "/img/zeinab-boutique.jpg",
+    "ig": "https://www.facebook.com/116517524697926/",
+    "direct": "tel:+96170722286",
+    "ref": "main"
+  },
+  {
+    "id": "zoe-accessories",
+    "name": "Zoe Accessories and Gifts",
+    "domain": "zoe-accessories.duckdns.org",
+    "planned": false,
+    "category": "Boutique",
+    "count": 8,
+    "iis": "ArtisanZoeAccessories",
+    "image": "/img/zoe-accessories.jpg",
+    "ig": "https://www.facebook.com/111441361680073/",
+    "direct": "tel:+96170099622",
+    "ref": "main"
   }
 ]

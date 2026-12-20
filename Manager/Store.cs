@@ -23,7 +23,7 @@ class Store {
         db=Path.Combine(path,"state.json");
         data=File.Exists(db)?JsonSerializer.Deserialize<State>(File.ReadAllText(db))!:new([],[]);
         shops=JsonSerializer.Deserialize<Shop[]>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"inventory.json")))!.ToDictionary(x=>x.id);
-        if(shops.Count!=39) throw new InvalidDataException();
+        if(shops.Count==0) throw new InvalidDataException();
     }
     public static string Revision()=>Guid.NewGuid().ToString("N");
     Dictionary<string,Entry> Read(){

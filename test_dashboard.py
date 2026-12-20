@@ -2,6 +2,7 @@
 import gc
 import http.client
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -141,15 +142,46 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(next(s for s in server.snapshot()['items'] if s['id']=='mellas')['profile']['kind'],'real')
 
 
+    def test_sync_adds_new_iis_sites_only(self):
+        import sync_sites, tempfile, shutil
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as t:
+            t=Path(t)
+            for f in ['sites.json']:shutil.copyfile(sync_sites.ROOT/f,t/f)
+            pub=t/'C/Sites/BusinessWebsites/new-shop/publish'; (pub/'Content').mkdir(parents=True); (pub/'wwwroot/images').mkdir(parents=True)
+            (pub/'wwwroot/images/a.jpg').write_bytes(b'x')
+            (pub/'Content/catalog.json').write_text(json.dumps({'brand':'New Shop','contactMode':'whatsapp','phone':'96170000001','instagram':'','hero':'/images/a.jpg','products':[{},{}]}))
+            st=t/'C/Sites/BusinessWebsites/new-static/site'; st.mkdir(parents=True); (st/'p.jpg').write_bytes(b'x')
+            (st/'catalog.json').write_text(json.dumps([{'img':'p.jpg'}])); (st/'index.html').write_text('<title>Home · New Static</title>')
+            def site(name,host,folder):return f'<site name="{name}"><bindings><binding bindingInformation="*:80:{host}"/><binding bindingInformation="*:443:{host}"/></bindings><application path="/"><virtualDirectory path="/" physicalPath="{folder}"/></application></site>'
+            xml='<appcmd>'+site('ArtisanNewShop','new-shop.duckdns.org',r'C:\Sites\BusinessWebsites\new-shop\publish')+site('new-static','new-static.duckdns.org',r'C:\Sites\BusinessWebsites\new-static\site')+site('Dup','artisaura.duckdns.org',r'C:\Sites\BusinessWebsites\dup\publish')+site('Elsewhere','x.duckdns.org',r'C:\inetpub\wwwroot')+site('ArtisanArtisaura','artisaura.duckdns.org',r'C:\Sites\BusinessWebsites\artisaura\publish')+'</appcmd>'
+            old=(sync_sites.ROOT,os.environ.get('WB_FAKE_ROOT'),sync_sites.CONTROLLER)
+            (t/'public/img').mkdir(parents=True); (t/'ctl').mkdir(); (t/'ctl/inventory.json').write_text('[]')
+            sync_sites.ROOT,sync_sites.CONTROLLER=t,t/'ctl'; os.environ['WB_FAKE_ROOT']=str(t)
+            try:
+                sites,added,skipped=sync_sites.sync(xml)
+                again=sync_sites.sync(xml)[1]
+            finally:
+                sync_sites.ROOT,sync_sites.CONTROLLER=old[0],old[2]
+                if old[1] is None:os.environ.pop('WB_FAKE_ROOT',None)
+                else:os.environ['WB_FAKE_ROOT']=old[1]
+            self.assertEqual([a['id'] for a in added],['new-shop','new-static'])
+            self.assertEqual(added[0]['direct'],'https://wa.me/96170000001');self.assertEqual(added[0]['iis'],'ArtisanNewShop');self.assertFalse(added[0]['planned'])
+            self.assertEqual(added[1]['name'],'New Static');self.assertTrue(added[1]['planned']);self.assertEqual(added[1]['iis'],'')
+            self.assertEqual(len(skipped),1);self.assertIn('already used',skipped[0])
+            self.assertEqual(again,[])
+            self.assertEqual(json.loads((t/'ctl/inventory.json').read_text()),sites)
+            self.assertEqual(len(sites),52)
+
     def test_inventory(self):
         status, data = self.request('/api/sites')
         self.assertEqual(status,200)
         items = json.loads(data)['items']
-        self.assertEqual(len(items),39)
+        self.assertEqual(len(items),50)
         self.assertEqual(sum(s['planned'] for s in items),9)
-        self.assertEqual(sum(s['count'] for s in items),216)
-        self.assertEqual(sum(bool(s['ig']) for s in items),34)
-        self.assertEqual(sum(s['direct'] != 'Unavailable' for s in items),31)
+        self.assertEqual(sum(s['count'] for s in items),216+78)
+        self.assertEqual(sum(bool(s['ig']) for s in items),34+11)
+        self.assertEqual(sum(s['direct'] != 'Unavailable' for s in items),31+7)
         for path in server.paths:
             code, body = self.request(path)
             self.assertEqual(code,200,path)

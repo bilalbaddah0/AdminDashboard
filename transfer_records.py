@@ -23,7 +23,7 @@ def history(c):
 
 def validate(data,root):
     ids=inventory(root)
-    require(len(ids)==39 and data['sites']==ids,'Website lists differ. Review before migration.')
+    require(data['sites']==ids,'Website lists differ. Review before migration.')
     rows={}
     for r in data['checks']:
         require(set(r)==set('id checked code expires ms detail status'.split()),'Invalid check fields.')
