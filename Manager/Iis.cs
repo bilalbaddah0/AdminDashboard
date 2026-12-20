@@ -53,7 +53,7 @@ class Iis{
         if(shop!=null){
             if(shop.id!=e.Id || shop.domain!=e.Domain || (shop.iis!="" && b.Name!=shop.iis))return null;
             var root=@"C:\Sites\BusinessWebsites\"+e.Id;
-            if(!new[]{root,root+@"\publish"}.Contains(b.Folder.TrimEnd('\\'),StringComparer.OrdinalIgnoreCase))return null;
+            if(!new[]{root,root+@"\publish",root+@"\site"}.Contains(b.Folder.TrimEnd('\\'),StringComparer.OrdinalIgnoreCase))return null;
         }else if(e.Domain!="wb-"+e.Id+".localhost" || b.Name!="WebBloom-"+e.Id || b.Folder!=Path.Combine(staging,e.Id)
             ||b.Hosts.Any(h=>h!="127.0.0.1:80:"+e.Domain))return null;
         if(sites.Any(s=>s.Id!=b.Id && s.Folder.TrimEnd('\\').Equals(b.Folder.TrimEnd('\\'),StringComparison.OrdinalIgnoreCase)))return null;

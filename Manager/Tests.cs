@@ -34,6 +34,12 @@ class Tests{
             Assert(Iis.Match(entry,shop,[good,good])==null);
             Assert(Iis.Match(entry,shop,[good with {Folder=@"C:\Sites\Other"}])==null);
             Assert(Iis.Match(entry,shop,[good with {Hosts=["*:443:"+shop.domain,"*:80:other"]}])==null);
+            var plain=new Shop("icon-tripoli","Icon Tripoli","icon-tripoli.duckdns.org","");
+            var plainEntry=new Entry(plain.id,plain.name,plain.domain,"unmatched","");
+            var site=new Binding("icon-tripoli","40",["*:80:"+plain.domain,"*:443:"+plain.domain],@"C:\Sites\BusinessWebsites\icon-tripoli\site","running",true,true);
+            Assert(Iis.Match(plainEntry,plain,[site])==site);
+            Assert(Iis.Match(plainEntry,plain,[site with {Folder=@"C:\Sites\BusinessWebsites\icon-tripoli\other"}])==null);
+            Assert(Iis.Match(plainEntry,plain,[site with {Folder=@"C:\Sites\BusinessWebsites\vanomode-lb\site"}])==null);
             Console.WriteLine("Passed lifecycle, recovery, input, stale state and IIS identity checks.");
         }finally{tmp.Delete(true);}
     }
